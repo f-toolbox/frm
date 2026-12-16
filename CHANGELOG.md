@@ -2,6 +2,12 @@
 
 All notable changes to `frm` are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Tightened dependency requirements to current stable releases.
+
 ## [0.1.1] - 2026-12-16
 
 ### Changed
