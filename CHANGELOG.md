@@ -2,6 +2,13 @@
 
 All notable changes to `frm` are documented here.
 
+## [0.1.1] - 2026-12-16
+
+### Changed
+
+- Updated dependencies and repository metadata for the `f-toolbox`
+  organization.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
