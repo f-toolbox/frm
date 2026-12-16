@@ -1,0 +1,141 @@
+.TH FRM 1 "2026-12-16" "frm" "User Commands"
+.SH NAME
+frm \- fast, safe multi-threaded file remover for Linux
+.SH SYNOPSIS
+.B frm
+[\fIOPTION\fR]... \fIFILE\fR...
+.SH DESCRIPTION
+.B frm
+removes files and directories. Non-directory entries are unlinked in parallel
+by a worker pool; directories are removed bottom-up after their contents.
+.PP
+Symlinks are never followed: removing a symlink unlinks the link itself.
+.PP
+By default
+.B frm
+refuses to remove the filesystem root, \fB$HOME\fR or an ancestor of
+\fB$HOME\fR, the current working directory or an ancestor, and mount points.
+Use
+.B \-\-no\-preserve\-root
+to override these protections.
+.SH OPTIONS
+.TP
+.BR \-f ", " \-\-force
+Ignore missing operands and never prompt.
+.TP
+.BR \-i ", " \-\-interactive
+Prompt before every removal. A declined prompt is not an error and exits 0.
+.TP
+.BR \-r ", " \-R ", " \-\-recursive
+Remove directories and their contents recursively.
+.TP
+.BR \-d ", " \-\-dir
+Remove empty directories.
+.TP
+.BR \-v ", " \-\-verbose
+Print each removed file and directory.
+.TP
+.B \-\-json
+Write one JSON object per line to stdout. Event types are
+.BR removed ,
+.BR skipped ,
+.BR error ,
+and
+.BR summary .
+Skip reasons are
+.BR "not found" ,
+.BR filtered ,
+.BR declined ,
+and
+.BR "mount point" .
+.TP
+.B \-\-dry\-run
+Validate operands and report planned actions without modifying the filesystem.
+Reports one event per operand; it does not recurse into directories.
+.TP
+.BR \-j ", " \-\-threads =\fIN\fR
+Use \fIN\fR worker threads. The default is the number of available CPUs, capped
+at 8.
+.TP
+.B \-\-one\-file\-system
+When removing a hierarchy recursively, skip directories on other filesystems.
+.TP
+.B \-\-no\-preserve\-root
+Allow removing protected paths and crossing mount points.
+.TP
+.B \-\-older\-than =\fIAGE\fR|\fIDATE\fR
+Only remove entries modified before the given age or local date.
+.TP
+.B \-\-newer\-than =\fIAGE\fR|\fIDATE\fR
+Only remove entries modified after the given age or local date.
+.TP
+.B \-\-size =\fISIZE\fR
+Match regular files by size: \fB+SIZE\fR larger, \fB-SIZE\fR smaller, or
+exact \fBSIZE\fR. Units: B, K, M, G, T (1024-based).
+.TP
+.B \-\-empty
+Match zero-length files and empty directories.
+.TP
+.BR \-t ", " \-\-type =\fITYPE\fR
+Match entry type \fBf\fR (file), \fBd\fR (directory), or \fBl\fR (symlink).
+Repeat the flag or comma-separate types to match several.
+.TP
+.B \-\-generate\-completions =\fISHELL\fR
+Print shell completions for
+.BR bash ,
+.BR zsh ,
+or
+.BR fish .
+.TP
+.BR \-h ", " \-\-help
+Display help and exit.
+.TP
+.BR \-V ", " \-\-version
+Display version information and exit.
+.SH SELECTIVE MODE
+When any of
+.BR \-\-older\-than ,
+.BR \-\-newer\-than ,
+.BR \-\-size ,
+.BR \-\-empty ,
+or
+.B \-t
+is active, only matching non-directory entries are removed. Directories are
+removed only if they match the active filters and become empty after matching
+children are removed.
+.SH EXIT STATUS
+.TP
+.B 0
+Every operand was removed, ignored with
+.BR \-f ,
+or skipped interactively, or matched no active filter.
+.TP
+.B 1
+At least one operand failed or was refused by a safety check.
+.SH EXAMPLES
+.TP
+.B frm -rv old-project/
+Remove a directory tree and print each removal.
+.TP
+.B frm -r --older-than 30d -t f /var/tmp/data
+Delete regular files older than 30 days while keeping directories.
+.TP
+.B frm -r --empty /tmp/scratch
+Delete empty files and directories.
+.TP
+.B frm --json --dry-run -r build/
+Show what a recursive removal would do without changing anything.
+.SH ENVIRONMENT
+.TP
+.B HOME
+The home directory protected by default.
+.SH NOTES
+Mount points inside a removed tree are refused by default. Use
+.B \-\-one-file-system
+to skip them or
+.B \-\-no-preserve-root
+to explicitly allow crossing them.
+.SH SEE ALSO
+.BR rm (1),
+.BR fmv (1),
+.BR fcp (1)
