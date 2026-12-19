@@ -56,6 +56,12 @@ jobs:
           merge-multiple: true
           path: dist
 
+      - name: Verify and merge checksums
+        run: |
+          cd dist
+          sha256sum -c *.tar.gz.sha256
+          sha256sum *.tar.gz | sort -k2 > SHA256SUMS
+
       - name: Attach to release
         env:
           GH_TOKEN: ${{ github.token }}

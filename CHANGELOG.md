@@ -2,6 +2,14 @@
 
 All notable changes to `frm` are documented here.
 
+## [0.1.3] - 2026-12-19
+
+### Added
+
+- `cargo binstall` metadata for prebuilt GNU and musl x86_64 Linux archives.
+- Unified `SHA256SUMS` release manifest; the release job verifies every
+  per-archive checksum before uploading.
+
 ## [0.1.2] - 2026-12-19
 
 ### Added

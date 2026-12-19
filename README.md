@@ -13,6 +13,8 @@ From crates.io:
 
 ```bash
 cargo install frm-rs
+# or install the prebuilt x86_64 Linux binary
+cargo binstall frm-rs
 ```
 
 From source:

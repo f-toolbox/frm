@@ -1,6 +1,6 @@
 [package]
 name = "frm-rs"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 rust-version = "1.88"
 description = "Fast, safe multi-threaded file remover for Linux"
@@ -25,3 +25,12 @@ lto = true
 codegen-units = 1
 panic = "abort"
 strip = true
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/frm-v{ version }-x86_64-linux.tar.gz"
+bin-dir = "frm-v{ version }-x86_64-linux/frm"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-unknown-linux-musl]
+pkg-url = "{ repo }/releases/download/v{ version }/frm-v{ version }-x86_64-linux-musl.tar.gz"
+bin-dir = "frm-v{ version }-x86_64-linux-musl/frm"
