@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "tool": "frm",
+  "baseline": "GNU coreutils rm 9.12",
+  "environment": "12-core Linux 7.3.6, warm cache",
+  "runs": 5,
+  "warm_cache": true,
+  "scenarios": {
+    "recursive_remove_100dirs_x_25files": {
+      "rm_ms": 9.0,
+      "frm_ms": 8.5,
+      "speedup": 1.06
+    }
+  }
+}
