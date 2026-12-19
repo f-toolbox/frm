@@ -2,7 +2,13 @@
 
 All notable changes to `frm` are documented here.
 
-## [Unreleased]
+## [0.1.2] - 2026-12-19
+
+### Added
+
+- Shared byte-size and time/date parsing through `ftool-common` 0.1.0.
+- CI coverage reporting (`cargo-llvm-cov`), `cargo-machete`, and `cargo-deny`
+  checks.
 
 ### Changed
 

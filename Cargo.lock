@@ -4,10 +4,20 @@ version = 4
 
 [[package]]
 name = "frm-rs"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
+ "ftool-common",
  "libc",
  "serde_json",
+]
+
+[[package]]
+name = "ftool-common"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9010a5922fdfa00d592fcbf59b422466600ee32eca3b8d3e62b1d380d42644b1"
+dependencies = [
+ "libc",
 ]
 
 [[package]]
